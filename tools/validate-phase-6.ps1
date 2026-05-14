@@ -40,7 +40,7 @@ try {
     }
     Write-Pass "pq-signer service is running."
 
-    $tamperOutput = Invoke-DockerCompose -Arguments @("exec", "pq-signer", "python", "/app/tamper_tests.py") -FailureMessage "Phase 6 tamper demonstrations failed."
+    $tamperOutput = Invoke-DockerCompose -Arguments @("exec", "-e", "PYTHONWARNINGS=ignore", "pq-signer", "python", "/app/tamper_tests.py") -FailureMessage "Phase 6 tamper demonstrations failed."
     $passCount = ([regex]::Matches($tamperOutput, '(?m)^\[PASS\]')).Count
     if ($passCount -lt 7) {
         throw "Expected at least 7 Phase 6 pass lines, but found $passCount.`n$tamperOutput"

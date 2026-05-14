@@ -40,7 +40,7 @@ try {
     }
     Write-Pass "pq-signer service is running."
 
-    $verificationOutput = Invoke-DockerCompose -Arguments @("exec", "pq-signer", "python", "/app/verify_manifests.py") -FailureMessage "PQ trust-chain verification failed."
+    $verificationOutput = Invoke-DockerCompose -Arguments @("exec", "-e", "PYTHONWARNINGS=ignore", "pq-signer", "python", "/app/verify_manifests.py") -FailureMessage "PQ trust-chain verification failed."
     $bundlePassCount = ([regex]::Matches($verificationOutput, '(?m)^\[PASS\].*bundle verified')).Count
     $delegationPassCount = ([regex]::Matches($verificationOutput, '(?m)^\[PASS\].*(trust anchor|delegation verified)')).Count
 

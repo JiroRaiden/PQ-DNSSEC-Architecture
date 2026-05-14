@@ -40,7 +40,7 @@ try {
     }
     Write-Pass "pq-signer service is running."
 
-    $verificationOutput = Invoke-DockerCompose -Arguments @("exec", "pq-signer", "python", "/app/verify_manifests.py") -FailureMessage "PQ manifest verification failed."
+    $verificationOutput = Invoke-DockerCompose -Arguments @("exec", "-e", "PYTHONWARNINGS=ignore", "pq-signer", "python", "/app/verify_manifests.py") -FailureMessage "PQ manifest verification failed."
     $passCount = ([regex]::Matches($verificationOutput, '(?m)^\[PASS\]')).Count
     if ($passCount -lt 3) {
         throw "Expected verification passes for 3 zones, but found $passCount.`n$verificationOutput"

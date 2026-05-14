@@ -42,7 +42,7 @@ try {
     }
     Write-Pass "Hybrid validation services are running." "Services: resolver, pq-signer"
 
-    $verificationOutput = Invoke-DockerCompose -Arguments @("exec", "pq-signer", "python", "/app/hybrid_verifier.py") -FailureMessage "Hybrid DNSSEC + PQ validation failed."
+    $verificationOutput = Invoke-DockerCompose -Arguments @("exec", "-e", "PYTHONWARNINGS=ignore", "pq-signer", "python", "/app/hybrid_verifier.py") -FailureMessage "Hybrid DNSSEC + PQ validation failed."
     if ($verificationOutput -notmatch '\[PASS\] Classical DNSSEC validated') {
         throw "Hybrid verifier did not report classical DNSSEC success.`n$verificationOutput"
     }

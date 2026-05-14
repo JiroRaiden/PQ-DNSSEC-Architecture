@@ -98,7 +98,7 @@ try {
         -ScriptPath (Join-Path $repoRoot "tools\validate-phase-5.ps1") `
         -ExpectedSuccessLine "All Phase 5 hybrid DNSSEC + post-quantum validation checks passed." `
         -FailureMessage "Phase 5 hybrid validation failed."
-    $phase5JsonText = Invoke-DockerCompose -Arguments @("exec", "pq-signer", "python", "-c", "import json; from pathlib import Path; data=json.loads(Path('/dnssec/pq/phase5.hybrid-report.json').read_text()); print(data['classical_dnssec_valid']); print(data['post_quantum_valid']); print(data['hybrid_valid']); print(' -> '.join(data['post_quantum']['trust_chain']))") -FailureMessage "Could not read the Phase 5 report."
+    $phase5JsonText = Invoke-DockerCompose -Arguments @("exec", "-e", "PYTHONWARNINGS=ignore", "pq-signer", "python", "-c", "import json; from pathlib import Path; data=json.loads(Path('/dnssec/pq/phase5.hybrid-report.json').read_text()); print(data['classical_dnssec_valid']); print(data['post_quantum_valid']); print(data['hybrid_valid']); print(' -> '.join(data['post_quantum']['trust_chain']))") -FailureMessage "Could not read the Phase 5 report."
     $phase5Lines = @($phase5JsonText -split '\r?\n' | Where-Object { $_ -ne "" })
     Write-Proof -Label "Hybrid validator passed" -Value "classical_dnssec_valid=$($phase5Lines[0]); post_quantum_valid=$($phase5Lines[1]); hybrid_valid=$($phase5Lines[2]); trust_chain=$($phase5Lines[3])"
 
@@ -107,7 +107,7 @@ try {
         -ScriptPath (Join-Path $repoRoot "tools\validate-phase-6.ps1") `
         -ExpectedSuccessLine "All Phase 6 tamper demonstration checks passed." `
         -FailureMessage "Phase 6 tamper demonstration failed."
-    $phase6JsonText = Invoke-DockerCompose -Arguments @("exec", "pq-signer", "python", "-c", "import json; from pathlib import Path; data=json.loads(Path('/dnssec/pq/phase6.tamper-report.json').read_text()); print(data['baseline_valid']); print(data['all_tamper_tests_detected']); print(len(data['tests']))") -FailureMessage "Could not read the Phase 6 report."
+    $phase6JsonText = Invoke-DockerCompose -Arguments @("exec", "-e", "PYTHONWARNINGS=ignore", "pq-signer", "python", "-c", "import json; from pathlib import Path; data=json.loads(Path('/dnssec/pq/phase6.tamper-report.json').read_text()); print(data['baseline_valid']); print(data['all_tamper_tests_detected']); print(len(data['tests']))") -FailureMessage "Could not read the Phase 6 report."
     $phase6Lines = @($phase6JsonText -split '\r?\n' | Where-Object { $_ -ne "" })
     Write-Proof -Label "Tamper tests were detected" -Value "baseline_valid=$($phase6Lines[0]); all_tamper_tests_detected=$($phase6Lines[1]); test_count=$($phase6Lines[2])"
 
@@ -116,20 +116,12 @@ try {
         -ScriptPath (Join-Path $repoRoot "tools\validate-phase-7.ps1") `
         -ExpectedSuccessLine "All Phase 7 final report checks passed." `
         -FailureMessage "Phase 7 final report generation failed."
-    $phase7JsonText = Invoke-DockerCompose -Arguments @("exec", "pq-signer", "python", "-c", "import json; from pathlib import Path; data=json.loads(Path('/dnssec/pq/phase7.final-report.json').read_text()); print(data['overall_status']); print(data['hybrid_validation']['hybrid_valid']); print(data['tamper_demonstrations']['all_tamper_tests_detected']); print(data['tamper_demonstrations']['test_count'])") -FailureMessage "Could not read the Phase 7 final report."
+    $phase7JsonText = Invoke-DockerCompose -Arguments @("exec", "-e", "PYTHONWARNINGS=ignore", "pq-signer", "python", "-c", "import json; from pathlib import Path; data=json.loads(Path('/dnssec/pq/phase7.final-report.json').read_text()); print(data['overall_status']); print(data['hybrid_validation']['hybrid_valid']); print(data['tamper_demonstrations']['all_tamper_tests_detected']); print(data['tamper_demonstrations']['test_count'])") -FailureMessage "Could not read the Phase 7 final report."
     $phase7Lines = @($phase7JsonText -split '\r?\n' | Where-Object { $_ -ne "" })
     Write-Proof -Label "Final report says project passed" -Value "overall_status=$($phase7Lines[0]); hybrid_valid=$($phase7Lines[1]); tamper_detected=$($phase7Lines[2]); tamper_test_count=$($phase7Lines[3])"
 
-    Write-Section -Title "5. What To Show Your Teacher"
-    Write-Host "Run these if they ask for more detail:" -ForegroundColor Yellow
-    Write-Host "  docker compose exec resolver dig @127.0.0.1 www.example.lab A +dnssec"
-    Write-Host "  powershell -ExecutionPolicy Bypass -File .\tools\validate-phase-5.ps1"
-    Write-Host "  powershell -ExecutionPolicy Bypass -File .\tools\validate-phase-6.ps1"
-    Write-Host "  powershell -ExecutionPolicy Bypass -File .\tools\validate-phase-7.ps1"
-    Write-Host "  docker compose exec pq-signer cat /dnssec/pq/phase7.final-report.md"
-
     Write-Host ""
-    Write-Host "Demo complete: classical DNSSEC works, hybrid PQ validation passes, tampering is detected, and the final report is PASS." -ForegroundColor Green
+    Write-Host "Demo complete: PASS" -ForegroundColor Green
 }
 finally {
     Pop-Location

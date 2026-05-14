@@ -40,7 +40,7 @@ try {
     }
     Write-Pass "pq-signer service is running."
 
-    $reportOutput = Invoke-DockerCompose -Arguments @("exec", "pq-signer", "python", "/app/final_report.py") -FailureMessage "Phase 7 final report generation failed."
+    $reportOutput = Invoke-DockerCompose -Arguments @("exec", "-e", "PYTHONWARNINGS=ignore", "pq-signer", "python", "/app/final_report.py") -FailureMessage "Phase 7 final report generation failed."
     if ($reportOutput -notmatch '\[PASS\] Final hybrid report generated') {
         throw "Final report generator did not report success.`n$reportOutput"
     }
