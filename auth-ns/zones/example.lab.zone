@@ -12,4 +12,5 @@ auth-ns.example.lab.  IN A   172.20.0.4
 ; actual records
 example.lab.          IN A   172.20.0.4
 www.example.lab.      IN A   172.20.0.4
-mail.example.lab.     IN MX  10 172.20.0.4
+example.lab.          IN MX  10 mail.example.lab.
+mail.example.lab.     IN A   172.20.0.4

@@ -4,10 +4,12 @@
 
 # BIND runtime files
 *.jnl
+*.signed
+*.jbk
+dsset-*
 
 # Docker
 *.log
 
 # OS junk
 .DS_Store
-

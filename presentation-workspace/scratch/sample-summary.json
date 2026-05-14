@@ -1,0 +1,61 @@
+{
+  "slideCount": 11,
+  "slideSize": null,
+  "slides": [
+    {
+      "index": 1,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-01.png",
+      "elementCount": null
+    },
+    {
+      "index": 2,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-02.png",
+      "elementCount": null
+    },
+    {
+      "index": 3,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-03.png",
+      "elementCount": null
+    },
+    {
+      "index": 4,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-04.png",
+      "elementCount": null
+    },
+    {
+      "index": 5,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-05.png",
+      "elementCount": null
+    },
+    {
+      "index": 6,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-06.png",
+      "elementCount": null
+    },
+    {
+      "index": 7,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-07.png",
+      "elementCount": null
+    },
+    {
+      "index": 8,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-08.png",
+      "elementCount": null
+    },
+    {
+      "index": 9,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-09.png",
+      "elementCount": null
+    },
+    {
+      "index": 10,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-10.png",
+      "elementCount": null
+    },
+    {
+      "index": 11,
+      "preview": "D:\\dnssec-lab\\presentation-workspace\\scratch\\sample-previews\\sample-slide-11.png",
+      "elementCount": null
+    }
+  ]
+}

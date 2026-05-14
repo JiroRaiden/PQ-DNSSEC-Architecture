@@ -6,6 +6,9 @@ RUN apt-get update -y && \
     net-tools vim curl && \
     rm -rf /var/lib/apt/lists/*
 
-# Keep the container alive — BIND9 will be started manually so we can
-# edit configs without rebuilding the image
-CMD ["tail", "-f", "/dev/null"]
+COPY root.hints /etc/bind/root.hints
+COPY start-resolver.sh /usr/local/bin/start-resolver.sh
+
+RUN chmod +x /usr/local/bin/start-resolver.sh
+
+CMD ["/usr/local/bin/start-resolver.sh"]

@@ -8,5 +8,8 @@ RUN apt-get update -y && \
 
 COPY etc/named.conf /etc/bind/named.conf
 COPY zones/ /etc/bind/zones/
+COPY start-authoritative.sh /usr/local/bin/start-authoritative.sh
 
-CMD ["named", "-g", "-c", "/etc/bind/named.conf"]
+RUN chmod +x /usr/local/bin/start-authoritative.sh
+
+CMD ["/usr/local/bin/start-authoritative.sh"]

@@ -7,6 +7,9 @@ networks:
       config:
         - subnet: 172.20.0.0/24
 
+volumes:
+  dnssec-data:
+
 services:
 
   root-ns:
@@ -16,8 +19,12 @@ services:
     networks:
       dns-net:
         ipv4_address: 172.20.0.2
+    volumes:
+      - dnssec-data:/dnssec
     cap_add:
       - NET_ADMIN
+    depends_on:
+      - tld-ns
     restart: unless-stopped
 
   tld-ns:
@@ -27,8 +34,12 @@ services:
     networks:
       dns-net:
         ipv4_address: 172.20.0.3
+    volumes:
+      - dnssec-data:/dnssec
     cap_add:
       - NET_ADMIN
+    depends_on:
+      - auth-ns
     restart: unless-stopped
 
   auth-ns:
@@ -38,6 +49,8 @@ services:
     networks:
       dns-net:
         ipv4_address: 172.20.0.4
+    volumes:
+      - dnssec-data:/dnssec
     cap_add:
       - NET_ADMIN
     restart: unless-stopped
@@ -49,6 +62,25 @@ services:
     networks:
       dns-net:
         ipv4_address: 172.20.0.5
+    volumes:
+      - dnssec-data:/dnssec
     cap_add:
       - NET_ADMIN
+    depends_on:
+      - root-ns
+    restart: unless-stopped
+
+  pq-signer:
+    build: ./pq-signer
+    container_name: pq-signer
+    hostname: pq-signer
+    networks:
+      - dns-net
+    volumes:
+      - dnssec-data:/dnssec
+    depends_on:
+      - resolver
+      - root-ns
+      - tld-ns
+      - auth-ns
     restart: unless-stopped

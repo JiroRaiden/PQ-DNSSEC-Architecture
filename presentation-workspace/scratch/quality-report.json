@@ -1,0 +1,14 @@
+{
+  "workspace": "D:\\dnssec-lab\\presentation-workspace",
+  "pptx": "D:\\dnssec-lab\\presentation-workspace\\output\\output.pptx",
+  "checks": {
+    "output_hygiene": {
+      "output_dir": "D:\\dnssec-lab\\presentation-workspace\\output",
+      "unexpected_files": []
+    }
+  },
+  "failures": [
+    "PPTX package inspection failed: unzip -Z1 D:\\dnssec-lab\\presentation-workspace\\output\\output.pptx failed"
+  ],
+  "warnings": []
+}
